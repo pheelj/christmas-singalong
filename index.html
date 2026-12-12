@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Christmas Party Sing-Along</title>
+<meta name="description" content="Lyrics for our Christmas party sing-along: Away In A Manger, Turn Your Eyes, Little Drummer Boy, Silent Night.">
+<meta name="theme-color" content="#0f1420">
+<meta property="og:title" content="Christmas Party Sing-Along">
+<meta property="og:description" content="Pick a song and sing along!">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem('sa-theme');if(t)document.documentElement.dataset.theme=t;var s=localStorage.getItem('sa-size');if(s)document.documentElement.style.setProperty('--fs',s+'px')}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#" id="home" aria-label="Song list"><span class="tree">🎄</span><span>Sing-Along</span></a>
+    <div class="tools">
+      <button id="smaller" aria-label="Smaller text">A<small>−</small></button>
+      <button id="bigger" aria-label="Larger text">A<small>+</small></button>
+      <button id="theme" aria-label="Toggle light or dark">◐</button>
+      <button id="share" aria-label="Share this song">Share</button>
+    </div>
+  </div>
+  <nav class="pills" id="pills" aria-label="Songs"></nav>
+</header>
+<main id="app" tabindex="-1"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="songs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
