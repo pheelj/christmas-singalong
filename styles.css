@@ -76,3 +76,4 @@ main{max-width:760px;margin:0 auto;padding:20px 18px 80px;outline:none}
 @keyframes flameFlicker{0%{transform:translateX(-50%) scaleY(.98) scaleX(1.01);opacity:.95}100%{transform:translateX(-50%) scaleY(1.03) scaleX(.98);opacity:1}}
 @keyframes flameInner{0%{transform:translateX(-50%) scaleY(1.02);opacity:.96}100%{transform:translateX(-50%) scaleY(.96);opacity:1}}
 @keyframes haloPulse{0%{transform:translateX(-50%) scale(.95);opacity:.82}100%{transform:translateX(-50%) scale(1.08);opacity:1}}
+.flame-tilt{transform-origin:50% 100%;will-change:transform}
