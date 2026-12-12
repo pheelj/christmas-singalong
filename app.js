@@ -169,26 +169,37 @@ document.getElementById('smaller').onclick=function(){setSize(size()-3)};
 // theme
 document.getElementById('theme').onclick=function(){var t=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=t;try{localStorage.setItem('sa-theme',t)}catch(e){}
   var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#fbf6ea':'#0f1420'};
-// share
-document.getElementById('share').onclick=function(){
-  var url=location.href, title=document.title;
-  if(navigator.share){navigator.share({title:title,url:url}).catch(function(){})}
-  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('Link copied')},function(){prompt('Copy this link',url)})}
-  else prompt('Copy this link',url);
-};
-// qr modal
-var qrModal=document.getElementById('qr-modal'), qrBtn=document.getElementById('qr-btn');
-function openQr(){if(qrModal)qrModal.hidden=false}
-function closeQr(){if(qrModal)qrModal.hidden=true}
-if(qrBtn)qrBtn.onclick=openQr;
-var qrClose=document.getElementById('qr-close'), qrDone=document.getElementById('qr-done'), qrCopy=document.getElementById('qr-copy');
+// share (single top-bar button opens the Share Sing-Along dialog)
+var SHARE_URL='https://pheelj.github.io/christmas-singalong/';
+var qrModal=document.getElementById('qr-modal'), shareBtn=document.getElementById('share');
+var qrClose=document.getElementById('qr-close'), qrDone=document.getElementById('qr-done'), qrCopy=document.getElementById('qr-copy'), qrSend=document.getElementById('qr-send');
+var lastFocus=null;
+function openQr(){if(!qrModal)return;lastFocus=document.activeElement;qrModal.hidden=false;if(qrClose)qrClose.focus()}
+function closeQr(){if(!qrModal||qrModal.hidden)return;qrModal.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+if(shareBtn)shareBtn.onclick=openQr;
 if(qrClose)qrClose.onclick=closeQr;
 if(qrDone)qrDone.onclick=closeQr;
 if(qrModal)qrModal.addEventListener('click',function(e){if(e.target===qrModal)closeQr()});
-if(qrCopy)qrCopy.onclick=function(){
-  var url='https://pheelj.github.io/christmas-singalong/';
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('Link copied')},function(){prompt('Copy this link',url)})}
-  else prompt('Copy this link',url);
+function copyLink(btn,done){
+  function ok(){
+    if(done)done();
+    if(!btn)return;
+    clearTimeout(btn._t);btn.textContent='Copied!';
+    btn._t=setTimeout(function(){btn.textContent=btn._label},1800);
+  }
+  function fallback(){if(done)done();prompt('Copy this link',SHARE_URL)}
+  if(btn&&!btn._label)btn._label=btn.textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(SHARE_URL).then(ok,fallback)}
+  else fallback();
+}
+if(qrCopy)qrCopy.onclick=function(){copyLink(qrCopy)};
+if(qrSend)qrSend.onclick=function(){
+  if(navigator.share){
+    navigator.share({title:'Sojourners Christmas Sing-Along',url:SHARE_URL}).catch(function(err){
+      if(err&&err.name==='AbortError')return;
+      copyLink(qrSend);
+    });
+  }else copyLink(qrSend);
 };
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeQr()});
 })();
