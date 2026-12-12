@@ -9,7 +9,7 @@ function renderPills(cur){
 function home(){
   document.title='Sojourners Christmas Sing-Along · Dec 12, 2026';
   renderPills(-1);
-  app.innerHTML='<div class="hero"><div class="kicker">✦ Sojourners Sunday School · Dec 12, 2026 ✦</div><h1>Christmas Party<br>Sing-Along</h1><div class="band-pill"><span aria-hidden="true">🎸</span><span>Live music by <strong>SoJourney</strong> <em>(yes, really)</em></span></div><p>Pick a song and sing with us!</p></div><div class="list">'+
+  app.innerHTML='<div class="hero"><div class="kicker">✦ Sojourners · Dec 12, 2026 ✦</div><h1>Christmas Party<br>Sing-Along</h1><div class="band-pill"><span aria-hidden="true">🎸</span><span>Live music by <strong>SoJourney</strong> <em>(yes, really)</em></span></div><p>Pick a song and sing with us!</p></div><div class="list">'+
   S.map(function(s,i){return '<a class="song-card" href="#'+s.slug+'"><div class="n">Song '+(i+1)+'</div><h2>'+esc(s.display)+'</h2><span class="a">'+esc(s.artist)+(s.medley?' → Sovereign Grace Music':'')+'</span></a>'}).join('')+
   '</div><footer class="foot">Sojourners Christmas Party · 12-12-26 · Featuring “SoJourney”</footer>';
   window.scrollTo(0,0);
