@@ -7,14 +7,15 @@ function renderPills(cur){
   var a=pills.querySelector('[aria-current]'); if(a&&a.scrollIntoView)a.scrollIntoView({inline:'center',block:'nearest'});
 }
 function home(){
-  document.title='Christmas Party Sing-Along';
+  document.title='Sojourners Christmas Sing-Along · Dec 12, 2026';
   renderPills(-1);
-  app.innerHTML='<div class="hero"><div class="sparkle" aria-hidden="true">✦ ✦ ✦</div><h1>Christmas Party<br>Sing-Along</h1><p>Pick a song and sing with us!</p></div><div class="list">'+
-  S.map(function(s,i){return '<a class="song-card" href="#'+s.slug+'"><div class="n">Song '+(i+1)+'</div><h2>'+esc(s.display)+'</h2><span class="a">'+esc(s.artist)+(s.medley?' → Sovereign Grace Music':'')+'</span></a>'}).join('')+'</div>';
+  app.innerHTML='<div class="hero"><div class="kicker">✦ Sojourners Sunday School · Dec 12, 2026 ✦</div><h1>Christmas Party<br>Sing-Along</h1><div class="band-pill"><span aria-hidden="true">🎸</span><span>Live music by <strong>SoJourney</strong> <em>(yes, really)</em></span></div><p>Pick a song and sing with us!</p></div><div class="list">'+
+  S.map(function(s,i){return '<a class="song-card" href="#'+s.slug+'"><div class="n">Song '+(i+1)+'</div><h2>'+esc(s.display)+'</h2><span class="a">'+esc(s.artist)+(s.medley?' → Sovereign Grace Music':'')+'</span></a>'}).join('')+
+  '</div><footer class="foot">Sojourners Christmas Party · 12-12-26 · Featuring “SoJourney”</footer>';
   window.scrollTo(0,0);
 }
 function song(i){
-  var s=S[i]; document.title=s.display+' · Sing-Along'; renderPills(i);
+  var s=S[i]; document.title=s.display+' · Sojourners Sing-Along'; renderPills(i);
   var h='<div class="song-head"><h1>'+esc(s.short)+'</h1><div class="by">'+esc(s.artist)+'</div></div>';
   s.sections.forEach(function(x){
     if(x.divider){h+='<div class="divider"><div class="rule">'+esc(x.divider)+'</div><small>Into “'+esc(x.next)+'”</small></div>';return}
@@ -29,6 +30,7 @@ function song(i){
   });
   var p=S[i-1],n=S[i+1];
   h+='<div class="nav2">'+(p?'<a href="#'+p.slug+'">← '+esc(p.short)+'</a>':'<a class="empty">.</a>')+(n?'<a href="#'+n.slug+'">'+esc(n.short)+' →</a>':'<a href="#">All songs</a>')+'</div>';
+  h+='<footer class="foot">Sojourners Christmas Party · 12-12-26 · Live music by SoJourney</footer>';
   app.innerHTML=h; window.scrollTo(0,0);
 }
 function route(){var h=decodeURIComponent(location.hash.replace(/^#\/?/,''));var i=bySlug(h);i<0?home():song(i)}
