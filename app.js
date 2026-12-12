@@ -176,4 +176,19 @@ document.getElementById('share').onclick=function(){
   else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('Link copied')},function(){prompt('Copy this link',url)})}
   else prompt('Copy this link',url);
 };
+// qr modal
+var qrModal=document.getElementById('qr-modal'), qrBtn=document.getElementById('qr-btn');
+function openQr(){if(qrModal)qrModal.hidden=false}
+function closeQr(){if(qrModal)qrModal.hidden=true}
+if(qrBtn)qrBtn.onclick=openQr;
+var qrClose=document.getElementById('qr-close'), qrDone=document.getElementById('qr-done'), qrCopy=document.getElementById('qr-copy');
+if(qrClose)qrClose.onclick=closeQr;
+if(qrDone)qrDone.onclick=closeQr;
+if(qrModal)qrModal.addEventListener('click',function(e){if(e.target===qrModal)closeQr()});
+if(qrCopy)qrCopy.onclick=function(){
+  var url='https://pheelj.github.io/christmas-singalong/';
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('Link copied')},function(){prompt('Copy this link',url)})}
+  else prompt('Copy this link',url);
+};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeQr()});
 })();
